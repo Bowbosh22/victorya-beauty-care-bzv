@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Menu & tarifs — Victoria Beauty & Care</title>
+<title>Nos prestations — Victoria Beauty & Care</title>
 <meta name="description" content="Menu digital de Victoria Beauty & Care : tous les soins et tarifs en FCFA. Épilation laser, cils, ongles, soins du visage, massages, piercing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,6 +70,39 @@ footer .t{font-family:'Cormorant Garamond';font-style:italic;font-size:1.3rem;co
 footer p{font-size:.82rem;opacity:.85}
 .wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;border-radius:999px;padding:12px 20px;font-weight:500;font-size:.88rem;box-shadow:0 10px 28px rgba(0,0,0,.22)}
 
+
+/* interactif */
+.it{cursor:pointer;border-radius:12px;padding:8px 10px;margin:0 -10px;transition:.2s;-webkit-tap-highlight-color:transparent}
+.it:hover{background:#fbeef3}
+.it .ck{flex:0 0 22px;height:22px;border-radius:50%;border:1.5px solid var(--rose-2);display:grid;place-items:center;color:transparent;font-size:.75rem;transition:.2s;align-self:center}
+.it.sel{background:var(--rose)}
+.it.sel .ck{background:var(--bordeaux);border-color:var(--bordeaux);color:#fff}
+.it.sel .n{color:var(--bordeaux);font-weight:500}
+.it.sub{padding-left:26px}
+.bar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:18px;z-index:70;width:min(560px,calc(100% - 28px));background:var(--bordeaux);color:#fff;border-radius:999px;padding:10px 10px 10px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 18px 44px rgba(125,31,63,.4);transition:.35s}
+.bar.on{transform:translate(-50%,0)}
+.bar small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#f0d79a}
+.bar strong{font-size:1.05rem;font-weight:600}
+.bar .btn{background:#f0d79a;color:var(--bordeaux);white-space:nowrap}
+.veil{position:fixed;inset:0;background:rgba(74,42,56,.45);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);z-index:90;width:min(620px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:30px 30px 0 0;padding:28px 28px 30px;box-shadow:0 -20px 60px rgba(125,31,63,.25);transition:.4s}
+.sheet.on{transform:translate(-50%,0)}
+.sheet h3{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--bordeaux);font-weight:600}
+.sheet .x{position:absolute;right:20px;top:18px;background:var(--rose);border:0;border-radius:50%;width:36px;height:36px;font-size:1.1rem;color:var(--bordeaux);cursor:pointer}
+.li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--rose-2);font-size:.92rem}
+.li span:first-child{flex:1}
+.li b{color:var(--bordeaux);font-weight:500;white-space:nowrap}
+.li button{border:0;background:none;color:var(--rose-3);font-size:1.1rem;cursor:pointer}
+.tt{display:flex;justify-content:space-between;padding:14px 0 4px;font-weight:600;color:var(--bordeaux);font-size:1.05rem}
+.f{margin-top:14px}
+.f label{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or);font-weight:500;margin-bottom:5px}
+.f input{width:100%;font:inherit;border:1.5px solid var(--rose-2);border-radius:14px;padding:11px 14px;color:var(--ink);background:#fffafc;outline:none}
+.f input:focus{border-color:var(--rose-3)}
+.send{display:block;width:100%;text-align:center;margin-top:20px;background:#25d366;color:#fff;border-radius:999px;padding:14px;font-weight:600;font-size:1rem;border:0;cursor:pointer}
+.send:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:.78rem;color:var(--muted);text-align:center;margin-top:10px}
+.clear{background:none;border:0;color:var(--rose-3);font-size:.82rem;cursor:pointer;text-decoration:underline;margin-top:6px}
 @media(max-width:860px){
   .cols{columns:1}
   .btns .btn-line{display:none}
@@ -88,7 +121,7 @@ footer p{font-size:.82rem;opacity:.85}
     </a>
     <div class="btns">
       <a href="index.html" class="btn btn-line">Accueil</a>
-      <a href="https://wa.me/242057460600" class="btn btn-fill">Réserver</a>
+      <a href="#" class="btn btn-fill" onclick="openSheet();return false">Ma sélection <span id="cnt">0</span></a>
     </div>
   </div>
   <div class="chips"><div class="in" id="chips"></div></div>
@@ -96,9 +129,9 @@ footer p{font-size:.82rem;opacity:.85}
 
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Menu digital</div>
-    <h1>Nos soins &amp; <b>tarifs</b></h1><span class="ornament"></span>
-    <p>Tous nos prix en FCFA · Étoile de Braza Mall, Brazzaville</p>
+    <div class="eyebrow">Composez votre rendez-vous</div>
+    <h1>Nos <b>prestations</b></h1><span class="ornament"></span>
+    <p>Touchez les soins qui vous intéressent, puis envoyez votre demande sur WhatsApp.<br>Tous nos prix en FCFA · Étoile de Braza Mall, Brazzaville</p>
   </div>
 </section>
 
@@ -107,19 +140,31 @@ footer p{font-size:.82rem;opacity:.85}
     <div class="cols" id="menu"></div>
     <div class="cta">
       <h2>Un soin vous tente ?</h2>
-      <p>Réservez en quelques secondes, ouvert 7j/7 de 10h à 19h.</p>
-      <a class="btn" href="https://wa.me/242057460600">Réserver sur WhatsApp</a>
+      <p>Sélectionnez vos prestations ci-dessus, ou écrivez-nous directement. Ouvert 7j/7 de 10h à 19h.</p>
+      <a class="btn" href="https://wa.me/242057460600">Écrire sur WhatsApp</a>
       <a class="btn btn-line" href="tel:+242057460600">+242 05 746 06 00</a>
     </div>
     <p class="fine">Tarifs indicatifs en FCFA, susceptibles d'évoluer. Confirmation lors de la réservation.</p>
   </div>
 </main>
 
+<div class="bar" id="bar"><div><small id="bn">0 prestation</small><strong id="bt">0 FCFA</strong></div><a href="#" class="btn" onclick="openSheet();return false">Ma demande ›</a></div>
+<div class="veil" id="veil" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Ma demande">
+  <button class="x" onclick="closeSheet()" aria-label="Fermer">✕</button>
+  <h3>Ma demande</h3>
+  <div id="list"></div>
+  <div class="tt"><span>Total estimé</span><span id="tot">0 FCFA</span></div>
+  <div class="f"><label for="nm">Votre prénom</label><input id="nm" placeholder="Ex. Marie"></div>
+  <div class="f"><label for="dt">Jour / heure souhaités</label><input id="dt" placeholder="Ex. samedi après-midi"></div>
+  <button class="send" id="send" onclick="sendWA()">Envoyer sur WhatsApp</button>
+  <p class="hint">Le message est pré-rempli : vous pourrez le relire avant l'envoi.</p>
+  <div style="text-align:center"><button class="clear" onclick="clearAll()">Tout effacer</button></div>
+</div>
 <footer>
   <div class="t">Votre beauté, notre priorité</div>
   <p>© 2026 Victoria Beauty &amp; Care · Étoile de Braza Mall, Premier étage, Brazzaville</p>
 </footer>
-<a class="wa" href="https://wa.me/242057460600">💬 Réserver</a>
 
 <script>
 // [nom, prix, (optionnel) true = sous-ligne]
@@ -149,11 +194,17 @@ const DATA=[
    ['Piercing d\'oreille',15000],['Piercing du nombril',25000],['Piercing du nez',15000],['Piercing de surface',30000],['Forme',3000],['Changement de bijou',8000]]}
 ];
 const fmt=n=>n.toLocaleString('fr-FR').replace(/ /g,' ')+' <small>FCFA</small>';
+const ITEMS={};const SEL=new Set();
 const menu=document.getElementById('menu'),chips=document.getElementById('chips');
 DATA.forEach(c=>{
   menu.insertAdjacentHTML('beforeend',
    `<article class="cat" id="${c.id}"><h2><i>✦</i>${c.t}</h2><div class="tag">${c.tag}</div>`+
-   c.i.map(x=>`<div class="it${x[2]?' sub':''}"><span class="n">${x[0]}</span><span class="d"></span><span class="p">${fmt(x[1])}</span></div>`).join('')+`</article>`);
+   c.i.map((x,k)=>{const key=c.id+'-'+k;let par='';if(x[2]){for(let j=k-1;j>=0;j--){if(!c.i[j][2]){par=c.i[j][0];break}}}
+     let nm=x[2]?par+' — '+x[0].toLowerCase():x[0];
+     const PRE={laser:'Épilation laser — ',cire:'Épilation cire — ',massage:'Massage ',piercing:/^piercing/i.test(nm)?'':'Piercing — '}[c.id];
+     if(PRE&&!(c.id==='cire'&&/fil/i.test(nm)))nm=PRE+(PRE.endsWith('— ')?nm.charAt(0).toLowerCase()+nm.slice(1):nm);
+     ITEMS[key]={n:nm,p:x[1],cat:c.t};
+     return `<div class="it${x[2]?' sub':''}" data-k="${key}" role="button" tabindex="0"><span class="ck">✓</span><span class="n">${x[0]}</span><span class="d"></span><span class="p">${fmt(x[1])}</span></div>`}).join('')+`</article>`);
   chips.insertAdjacentHTML('beforeend',`<a class="chip" href="#${c.id}" data-id="${c.id}">${c.t}</a>`);
 });
 const links=[...document.querySelectorAll('.chip')];
@@ -163,6 +214,37 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(a)chips.scrollTo({left:a.offsetLeft-20,behavior:'smooth'});}
 }),{rootMargin:'-30% 0px -60% 0px'});
 document.querySelectorAll('.cat').forEach(el=>io.observe(el));
+
+const money=n=>n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' FCFA';
+function refresh(){
+  const keys=[...SEL];const total=keys.reduce((s,k)=>s+ITEMS[k].p,0);
+  document.getElementById('cnt').textContent=keys.length;
+  document.getElementById('bn').textContent=keys.length+(keys.length>1?' prestations':' prestation');
+  document.getElementById('bt').textContent=money(total);
+  document.getElementById('bar').classList.toggle('on',keys.length>0);
+  document.getElementById('tot').textContent=money(total);
+  document.getElementById('send').disabled=keys.length===0;
+  document.getElementById('list').innerHTML=keys.length?keys.map(k=>`<div class="li"><span>${ITEMS[k].n}</span><b>${money(ITEMS[k].p)}</b><button onclick="toggle('${k}')" aria-label="Retirer">✕</button></div>`).join(''):'<p class="hint">Aucune prestation choisie.</p>';
+  document.querySelectorAll('.it').forEach(el=>el.classList.toggle('sel',SEL.has(el.dataset.k)));
+}
+function toggle(k){SEL.has(k)?SEL.delete(k):SEL.add(k);refresh();}
+function openSheet(){refresh();document.getElementById('sheet').classList.add('on');document.getElementById('veil').classList.add('on');}
+function closeSheet(){document.getElementById('sheet').classList.remove('on');document.getElementById('veil').classList.remove('on');}
+function clearAll(){SEL.clear();refresh();closeSheet();}
+function sendWA(){
+  const keys=[...SEL];if(!keys.length)return;
+  const nm=document.getElementById('nm').value.trim(),dt=document.getElementById('dt').value.trim();
+  const total=keys.reduce((s,k)=>s+ITEMS[k].p,0);
+  let m='Bonjour Victoria Beauty & Care 👋\n'+(nm?'Je m\'appelle '+nm+' et je':'Je')+' souhaiterais réserver :\n\n';
+  m+=keys.map(k=>'• '+ITEMS[k].n+' : '+money(ITEMS[k].p)).join('\n');
+  m+='\n\nTotal estimé : '+money(total);
+  if(dt)m+='\nDisponibilité souhaitée : '+dt;
+  m+='\n\nPourriez-vous me confirmer les disponibilités ? Merci !';
+  window.open('https://wa.me/242057460600?text='+encodeURIComponent(m),'_blank');
+}
+document.getElementById('menu').addEventListener('click',e=>{const it=e.target.closest('.it');if(it)toggle(it.dataset.k)});
+document.getElementById('menu').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('it')){e.preventDefault();toggle(e.target.dataset.k)}});
+refresh();
 </script>
 </body>
 </html>

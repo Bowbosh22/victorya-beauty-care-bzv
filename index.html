@@ -143,6 +143,17 @@ details p{margin-top:12px;color:var(--muted);font-size:.95rem}
 .hours li b{color:var(--bordeaux);font-weight:500}
 .c-card .btn{margin-top:18px;margin-right:8px}
 
+.map-card{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 50px rgba(125,31,63,.1);margin-top:26px}
+.map-info{padding:40px}
+.map-info h3{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--bordeaux);line-height:1.15;margin:6px 0 12px}
+.map-info p{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.map-info ul{list-style:none;margin-bottom:22px}
+.map-info li{padding:6px 0 6px 22px;position:relative;font-size:.92rem;color:var(--ink)}
+.map-info li::before{content:"✦";position:absolute;left:0;color:var(--or);font-size:.8rem;top:8px}
+.map-info .btn{margin-right:8px;margin-bottom:8px}
+.map-frame{position:relative;min-height:380px;background:var(--rose)}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.floor{position:absolute;left:16px;bottom:16px;background:var(--bordeaux);color:#fff;border-radius:999px;padding:8px 18px;font-size:.8rem;font-weight:500;box-shadow:0 8px 20px rgba(125,31,63,.3);pointer-events:none}
 footer{background:var(--bordeaux);color:#f3dbe5;padding:46px 0 30px;text-align:center}
 footer img{width:70px;height:70px;border-radius:50%;margin:0 auto 14px;border:2px solid var(--or);object-fit:cover}
 footer p{font-size:.85rem;opacity:.85}
@@ -164,6 +175,9 @@ footer .tag{font-family:'Cormorant Garamond';font-style:italic;font-size:1.3rem;
   .hero .wrap,.about .wrap,.c-grid,.offer-box{grid-template-columns:1fr}
   .collage{height:440px}.collage .main{height:380px}.collage .small{height:230px}
   .g{grid-template-columns:repeat(2,1fr)}
+  .map-card{grid-template-columns:1fr}
+  .map-frame{min-height:300px}
+  .map-info{padding:28px 24px}
   .arch{height:420px}
   .social{right:auto;left:0;top:-30px;flex-wrap:wrap;justify-content:center}
   .s-h{display:none}
@@ -208,7 +222,7 @@ footer .tag{font-family:'Cormorant Garamond';font-style:italic;font-size:1.3rem;
       <a href="menu.html" class="btn btn-line" style="margin-left:8px">Nos prestations</a>
       <div class="hero-info">
         <span>Ouvert 7j/7, 10h – 19h</span>
-        <span>Premier étage</span>
+        <span>Premier étage du mall</span>
         <span>Réservation par DM ou téléphone</span>
       </div>
     </div>
@@ -317,7 +331,7 @@ footer .tag{font-family:'Cormorant Garamond';font-style:italic;font-size:1.3rem;
     <div class="title rv"><h2>Questions <b>fréquentes</b></h2><span class="ornament"></span></div>
     <div class="faq-list rv">
       <details><summary>Comment réserver un soin ?</summary><p>Par message privé sur Instagram, par WhatsApp ou par téléphone au +242 05 746 06 00 / +242 05 314 47 13.</p></details>
-      <details><summary>Où se trouve l'institut ?</summary><p>À l'Étoile de Braza Mall, au premier étage, en centre-ville de Brazzaville.</p></details>
+      <details><summary>Où se trouve l'institut ?</summary><p>À l'Étoile de Braza Mall, au premier étage du mall, en centre-ville de Brazzaville.</p></details>
       <details><summary>Quels sont les horaires d'ouverture ?</summary><p>Du lundi au dimanche, de 10h00 à 19h00.</p></details>
       <details><summary>Quels soins proposez-vous ?</summary><p>Soins de la peau, extensions et rehaussement de cils, sourcils (microblading, nanoblading, microshading, redessin), détatouage et épilation au laser, épilation à la cire, manucure, pédicure, massage et piercing.</p></details>
       <details><summary>Quels sont vos tarifs ?</summary><p>Tous nos tarifs en FCFA sont dans la page <a href="menu.html" style="color:var(--rose-3);font-weight:500">Nos prestations</a>, où vous pouvez aussi composer votre demande.</p></details>
@@ -332,7 +346,7 @@ footer .tag{font-family:'Cormorant Garamond';font-style:italic;font-size:1.3rem;
     <div class="c-grid">
       <div class="c-card rv">
         <h3>Nous contacter</h3>
-        <div class="row"><i>📍</i><span>Étoile de Braza Mall, Centre-ville<br>Premier étage, Brazzaville, Congo</span></div>
+        <div class="row"><i>📍</i><span>Étoile de Braza Mall, Centre-ville<br><b style="color:var(--bordeaux)">Premier étage du mall</b><br>Brazzaville, Congo</span></div>
         <div class="row"><i>📞</i><span><a href="tel:+242057460600">+242 05 746 06 00</a><br><a href="tel:+242053144713">+242 05 314 47 13</a></span></div>
         <div class="row"><i>📷</i><a href="https://www.instagram.com/victoria.beautycare00/">@victoria.beautycare00</a></div>
         <a href="https://wa.me/242057460600" class="btn btn-fill">Écrire sur WhatsApp</a>
@@ -346,6 +360,24 @@ footer .tag{font-family:'Cormorant Garamond';font-style:italic;font-size:1.3rem;
           <li><span>Dimanche</span><b>10h00 – 19h00</b></li>
         </ul>
         <p style="margin-top:18px;color:var(--muted);font-size:.9rem">Réservation recommandée, notamment pour les soins laser et les poses de cils.</p>
+      </div>
+    </div>
+    <div class="map-card rv">
+      <div class="map-info">
+        <div class="eyebrow">Nous trouver</div>
+        <h3>Au premier étage<br>de l'Étoile de Braza Mall</h3>
+        <p>Entrez dans le mall au cœur du centre-ville de Brazzaville, puis montez au <b>premier étage</b> : l'institut vous y attend.</p>
+        <ul>
+          <li>Étoile de Braza Mall, Centre-ville</li>
+          <li>Premier étage, à l'intérieur du mall</li>
+          <li>Ouvert 7j/7, de 10h à 19h</li>
+        </ul>
+        <a class="btn btn-fill" href="https://www.google.com/maps/dir/?api=1&destination=%C3%89toile%20de%20Braza%20Mall%20Brazzaville" target="_blank" rel="noopener">Itinéraire ➜</a>
+        <a class="btn btn-line" href="tel:+242057460600">Nous appeler</a>
+      </div>
+      <div class="map-frame">
+        <iframe title="Carte : Étoile de Braza Mall, Brazzaville" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%C3%89toile%20de%20Braza%20Mall%20Brazzaville&output=embed"></iframe>
+        <span class="floor">Premier étage</span>
       </div>
     </div>
   </div>

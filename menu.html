@@ -176,6 +176,9 @@ footer p{font-size:.82rem;opacity:.85}
   .cta{padding:36px 22px}
   .cta .btn-line{margin:10px 0 0}
 }
+.chips,main{display:none}
+.bookwrap{padding-top:36px;padding-bottom:50px}
+.bookwrap .note small{display:block;margin-top:6px;font-size:.78rem;opacity:.8}
 </style>
 </head>
 <body>
@@ -218,7 +221,7 @@ footer p{font-size:.82rem;opacity:.85}
     </div>
   </div>
   <div class="bnav"><button type="button" id="bp" aria-label="Catégorie précédente">‹</button><div class="dots" id="dots"></div><button type="button" id="bn2" aria-label="Catégorie suivante">›</button></div>
-  <p class="note">Touchez les soins qui vous intéressent, puis envoyez votre demande sur WhatsApp.<br>Tous nos prix en FCFA · Étoile de Braza Mall, Brazzaville</p>
+  <p class="note">Touchez les soins qui vous intéressent, puis envoyez votre demande sur WhatsApp.<br>Tous nos prix en FCFA · Étoile de Braza Mall, Brazzaville<small>Tarifs indicatifs, susceptibles d'évoluer. Confirmation lors de la réservation.</small></p>
 </section>
 
 <main>
@@ -375,6 +378,7 @@ refresh();
   sc.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
   sc.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60&&!e.target.closest('.bl'))go(cur+(dx<0?1:-1))});
   go(0);
+  (function(){const n=DATA.findIndex(c=>c.id===location.hash.slice(1));if(n>0)go(n);})();
 })();
 </script>
 </body>

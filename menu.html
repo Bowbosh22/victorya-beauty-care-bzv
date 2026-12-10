@@ -179,6 +179,26 @@ footer p{font-size:.82rem;opacity:.85}
 .chips,main{display:none}
 .bookwrap{padding-top:36px;padding-bottom:50px}
 .bookwrap .note small{display:block;margin-top:6px;font-size:.78rem;opacity:.8}
+
+/* LIVRE : tient dans l'écran + sommaire */
+.bookwrap{padding:16px 0 18px}
+.bookwrap{--sh:clamp(350px,calc(100svh - 168px),560px)}
+.bookwrap .scene{height:var(--sh);min-height:0;width:min(900px,92vw,calc(var(--sh)*1.72))}
+.bnav{margin-top:14px}
+.bnav button{width:44px;height:44px;font-size:1.5rem;box-shadow:0 8px 18px -6px rgba(125,31,63,.55)}
+.bookwrap .note{margin-top:14px;font-size:.82rem}
+.pg.img img[data-pos]{object-position:var(--p)}
+.bk-home{position:absolute;top:clamp(10px,2vw,18px);right:clamp(12px,2.4vw,24px);z-index:2;font-size:.68rem;letter-spacing:.06em;color:var(--bordeaux);background:var(--rose);padding:4px 11px;border-radius:999px;text-decoration:none;transition:.2s}
+.bk-home:hover{background:var(--bordeaux);color:#fff}
+.back.is-sum .bk-home{display:none}
+.back.is-sum .bl{display:grid;grid-auto-rows:minmax(0,1fr);overflow:hidden;margin-top:clamp(4px,1vh,10px)}
+.bs{display:flex;align-items:center;gap:12px;padding:0 6px;border-bottom:1px dashed var(--rose-2);cursor:pointer;border-radius:8px;transition:background .2s,padding .2s;text-decoration:none;color:var(--ink);min-height:0}
+.bs:hover,.bs:focus-visible{background:var(--rose);padding-left:12px;outline:none}
+.bs .no{flex:0 0 26px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(.85rem,1.9vh,1.05rem);color:var(--or)}
+.bs .tt{flex:1;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1rem,2.5vh,1.4rem);color:var(--bordeaux);line-height:1.1}
+.bs .ct{font-size:clamp(.58rem,1.2vh,.72rem);color:var(--muted);white-space:nowrap}
+.bs .ar{color:var(--rose-3);font-size:1.1rem}
+@media(max-width:860px){.bookwrap .scene{width:100vw;height:var(--sh)}.bs .ct{display:none}}
 </style>
 </head>
 <body>
@@ -200,6 +220,7 @@ footer p{font-size:.82rem;opacity:.85}
   <div class="scene">
     <div class="book">
       <div class="pg img" aria-hidden="true">
+        <img data-k="sommaire" data-pos="50% 30%" src="img/b-sommaire.jpg" alt="">
         <img data-k="cils" src="img/b-cils.jpg" alt="">
         <img data-k="ongles" src="img/b-ongles.jpg" alt="">
         <img data-k="laser" data-fit=1 src="img/b-laser.jpg" alt="">
@@ -212,6 +233,7 @@ footer p{font-size:.82rem;opacity:.85}
       <div class="leaf">
         <div class="face cover"><img src="img/logo.jpg" alt=""><h2>Nos prestations</h2><small>Victoria Beauty &amp; Care</small></div>
         <div class="face back">
+          <a href="#" class="bk-home" id="bk-home" title="Retour au sommaire">☰ Sommaire</a>
           <div class="eyebrow" id="bk-tag"></div>
           <h3 id="bk-t"></h3>
           <div class="bl" id="bl"></div>
@@ -358,17 +380,31 @@ refresh();
 (function(){
   const im=[...document.querySelectorAll('.pg.img img')],dots=document.getElementById('dots'),bl=document.getElementById('bl');
   let cur=0;
-  dots.innerHTML=DATA.map((c,i)=>'<i data-i="'+i+'" title="'+c.t+'"></i>').join('');
+  const N=DATA.length+1,back=document.querySelector('.back'),home=document.getElementById('bk-home'),hint=document.querySelector('.bh');
+  dots.innerHTML=['Sommaire'].concat(DATA.map(c=>c.t)).map((t,i)=>'<i data-i="'+(i-1)+'" title="'+t+'"></i>').join('');
+  im.forEach(x=>{if(x.dataset.pos)x.style.setProperty('--p',x.dataset.pos)});
   function go(n){
-    cur=(n+DATA.length)%DATA.length;const c=DATA[cur];
-    document.getElementById('bk-tag').textContent=c.tag;document.getElementById('bk-t').textContent=c.t;
-    bl.innerHTML=c.i.map((x,k)=>'<div class="bi'+(x[2]?' bsub':'')+'" data-k="'+c.id+'-'+k+'" role="button" tabindex="0"><span class="ck">✓</span><span class="n">'+x[0]+'</span><span class="p">'+x[1].toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' <small>FCFA</small></span></div>').join('');
+    cur=((n+1)%N+N)%N-1;
+    const sum=cur<0,c=sum?null:DATA[cur];
+    back.classList.toggle('is-sum',sum);
+    document.getElementById('bk-tag').textContent=sum?'Découvrez':c.tag;
+    document.getElementById('bk-t').textContent=sum?'Sommaire':c.t;
+    if(sum){
+      bl.innerHTML=DATA.map((d,i)=>'<a class="bs" href="#'+d.id+'" data-i="'+i+'"><span class="no">'+String(i+1).padStart(2,'0')+'</span><span class="tt">'+d.t+'</span><span class="ct">'+d.i.filter(x=>!x[2]).length+' soins</span><span class="ar">›</span></a>').join('');
+      hint.textContent='Touchez un titre pour ouvrir sa page';
+    }else{
+      bl.innerHTML=c.i.map((x,k)=>'<div class="bi'+(x[2]?' bsub':'')+'" data-k="'+c.id+'-'+k+'" role="button" tabindex="0"><span class="ck">✓</span><span class="n">'+x[0]+'</span><span class="p">'+x[1].toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' <small>FCFA</small></span></div>').join('');
+      hint.textContent='Touchez une prestation pour la choisir';
+    }
     bl.scrollTop=0;
     ['bk-tag','bk-t','bl'].forEach(id=>{const e=document.getElementById(id);e.classList.remove('bswap');void e.offsetWidth;e.classList.add('bswap');});
-    im.forEach(x=>x.classList.toggle('on',x.dataset.k===c.id));
-    [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+    const key=sum?'sommaire':c.id;
+    im.forEach(x=>x.classList.toggle('on',x.dataset.k===key));
+    [...dots.children].forEach((d,i)=>d.classList.toggle('on',i-1===cur));
     refresh();
   }
+  bl.addEventListener('click',e=>{const a=e.target.closest('.bs');if(a){e.preventDefault();go(+a.dataset.i)}});
+  home.addEventListener('click',e=>{e.preventDefault();go(-1)});
   bl.addEventListener('click',e=>{const it=e.target.closest('.bi');if(it)toggle(it.dataset.k)});
   bl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('bi')){e.preventDefault();toggle(e.target.dataset.k)}});
   document.getElementById('bp').onclick=()=>go(cur-1);
@@ -377,8 +413,8 @@ refresh();
   let x0=null;const sc=document.querySelector('.scene');
   sc.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
   sc.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60&&!e.target.closest('.bl'))go(cur+(dx<0?1:-1))});
-  go(0);
-  (function(){const n=DATA.findIndex(c=>c.id===location.hash.slice(1));if(n>0)go(n);})();
+  go(-1);
+  (function(){const n=DATA.findIndex(c=>c.id===location.hash.slice(1));if(n>=0)go(n);})();
 })();
 </script>
 </body>
